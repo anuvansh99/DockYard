@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+cd -- "$(dirname -- "$0")"
+export JAVA_HOME=/usr/lib/jvm/jdk-21.0.9-oracle-x64
+export PATH="$JAVA_HOME/bin:$PATH"
+export MAVEN_USER_HOME="$PWD/target/maven-cache"
+export TMPDIR="$PWD/target/tmp"
+mkdir -p "$TMPDIR"
+
+exec ./mvnw "-Dmaven.repo.local=$MAVEN_USER_HOME/repository" spring-boot:run
